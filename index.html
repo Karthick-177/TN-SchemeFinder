@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TN Scheme Finder</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0d1117; --surface: #161b22; --border: #21262d;
+      --accent: #388bfd; --accent2: #f78166; --green: #3fb950;
+      --text: #e6edf3; --muted: #7d8590;
+    }
+    body { background: var(--bg); color: var(--text); font-family: 'Syne', sans-serif; min-height: 100vh; }
+
+    .header {
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 16px 32px; display: flex; align-items: center; gap: 16px;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .header-text h1 { font-size: 1.1rem; font-weight: 800; }
+    .header-text p { font-size: 0.72rem; color: var(--muted); font-family: 'DM Mono', monospace; }
+    .badge { margin-left: auto; background: rgba(63,185,80,0.1); border: 1px solid rgba(63,185,80,0.3); color: var(--green); font-size: 0.7rem; font-family: 'DM Mono', monospace; padding: 4px 10px; border-radius: 20px; }
+
+    /* Language Toggle */
+    .lang-toggle {
+      display: flex; gap: 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-right: 12px;
+    }
+    .lang-btn {
+      padding: 6px 16px; font-size: 0.78rem; font-family: 'Syne', sans-serif; font-weight: 700;
+      border: none; cursor: pointer; transition: all 0.2s; background: transparent; color: var(--muted);
+    }
+    .lang-btn.active { background: var(--accent); color: white; }
+
+    .hero { text-align: center; padding: 48px 20px 28px; }
+    .hero-icon { font-size: 48px; margin-bottom: 16px; }
+    .hero h2 { font-size: 2rem; font-weight: 800; letter-spacing: -0.04em; margin-bottom: 10px; }
+    .hero h2 span { background: linear-gradient(135deg, var(--accent), #a371f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { color: var(--muted); font-size: 0.9rem; max-width: 480px; margin: 0 auto; line-height: 1.6; }
+
+    .categories { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 20px 20px 0; max-width: 700px; margin: 0 auto; }
+    .cat-btn { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 7px 16px; font-size: 0.8rem; color: var(--muted); cursor: pointer; transition: all 0.2s; font-family: 'Syne', sans-serif; }
+    .cat-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .main { max-width: 760px; margin: 28px auto; padding: 0 20px; }
+
+    .search-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 24px; transition: border-color 0.2s; }
+    .search-box:focus-within { border-color: var(--accent); }
+    .search-box label { font-size: 0.8rem; color: var(--muted); font-family: 'DM Mono', monospace; display: block; margin-bottom: 10px; }
+    textarea { width: 100%; background: transparent; border: none; outline: none; color: var(--text); font-family: 'Syne', sans-serif; font-size: 0.95rem; resize: none; line-height: 1.6; min-height: 80px; }
+    textarea::placeholder { color: var(--muted); }
+
+    .search-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .search-hint { font-size: 0.72rem; color: var(--muted); font-family: 'DM Mono', monospace; }
+    .find-btn { background: var(--accent); color: white; border: none; border-radius: 8px; padding: 10px 24px; font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 700; cursor: pointer; transition: opacity 0.2s, transform 0.15s; }
+    .find-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+    .find-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+    .loading { display: none; text-align: center; padding: 40px; color: var(--muted); font-family: 'DM Mono', monospace; font-size: 0.85rem; }
+    .spinner { width: 32px; height: 32px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 12px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .result { display: none; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; animation: fadeUp 0.4s ease; }
+    .result-header { padding: 14px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; background: rgba(56,139,253,0.05); }
+    .result-header span { font-size: 0.8rem; font-family: 'DM Mono', monospace; color: var(--accent); }
+    .result-body { padding: 24px; font-size: 0.9rem; line-height: 1.9; color: var(--text); white-space: pre-wrap; }
+
+    .divider { height: 1px; background: var(--border); margin: 28px 0; }
+    .examples h3 { font-size: 0.8rem; color: var(--muted); font-family: 'DM Mono', monospace; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .example-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+    .example-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px; cursor: pointer; transition: all 0.2s; }
+    .example-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .example-card .icon { font-size: 20px; margin-bottom: 8px; }
+    .example-card .title { font-size: 0.82rem; font-weight: 700; margin-bottom: 4px; }
+    .example-card .desc { font-size: 0.75rem; color: var(--muted); line-height: 1.4; }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div style="font-size:24px">🏛️</div>
+    <div class="header-text">
+      <h1>TN Scheme Finder</h1>
+      <p>Tamil Nadu Government Schemes · AI Powered</p>
+    </div>
+    <div class="lang-toggle">
+      <button class="lang-btn active" id="btnEn" onclick="setLang('english')">EN</button>
+      <button class="lang-btn" id="btnTa" onclick="setLang('tamil')">தமிழ்</button>
+    </div>
+    <div class="badge">● Live</div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-icon">🎯</div>
+    <h2>Find Your <span>Government Scheme</span></h2>
+    <p id="heroDesc">Describe your situation and instantly find Tamil Nadu government schemes you are eligible for.</p>
+  </div>
+
+  <div class="categories">
+    <button class="cat-btn" onclick="setQuery('schemes for women in Tamil Nadu')">👩 Women</button>
+    <button class="cat-btn" onclick="setQuery('schemes for farmers in Tamil Nadu')">🌾 Farmers</button>
+    <button class="cat-btn" onclick="setQuery('education schemes for students')">🎓 Education</button>
+    <button class="cat-btn" onclick="setQuery('housing schemes for poor families')">🏠 Housing</button>
+    <button class="cat-btn" onclick="setQuery('health insurance schemes')">🏥 Health</button>
+    <button class="cat-btn" onclick="setQuery('schemes for senior citizens')">👴 Senior Citizens</button>
+    <button class="cat-btn" onclick="setQuery('employment schemes for youth')">💼 Youth</button>
+    <button class="cat-btn" onclick="setQuery('schemes for differently abled persons')">♿ Differently Abled</button>
+  </div>
+
+  <div class="main">
+    <div class="search-box">
+      <label id="searchLabel">// DESCRIBE YOUR SITUATION</label>
+      <textarea id="queryInput" placeholder="Example: I am a farmer with 2 acres of land and need financial help..." rows="3"></textarea>
+      <div class="search-footer">
+        <span class="search-hint">Ctrl+Enter to search</span>
+        <button class="find-btn" id="findBtn" onclick="findSchemes()">🔍 Find Schemes</button>
+      </div>
+    </div>
+
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <span id="loadingText">Searching Tamil Nadu government schemes...</span>
+    </div>
+
+    <div class="result" id="result">
+      <div class="result-header"><span id="resultLabel">✅ SCHEMES FOUND</span></div>
+      <div class="result-body" id="resultBody"></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="examples">
+      <h3 id="examplesLabel">// Try these examples</h3>
+      <div class="example-grid">
+        <div class="example-card" onclick="setQuery('I am a girl student who passed 12th in government school and joined government college')">
+          <div class="icon">🎓</div>
+          <div class="title">Girl Student</div>
+          <div class="desc">Schemes for government college students</div>
+        </div>
+        <div class="example-card" onclick="setQuery('I am a pregnant woman from a poor family')">
+          <div class="icon">🤱</div>
+          <div class="title">Pregnant Woman</div>
+          <div class="desc">Maternity and health schemes</div>
+        </div>
+        <div class="example-card" onclick="setQuery('I am a farmer and my crops were destroyed by floods')">
+          <div class="icon">🌾</div>
+          <div class="title">Flood Affected Farmer</div>
+          <div class="desc">Crop insurance and relief schemes</div>
+        </div>
+        <div class="example-card" onclick="setQuery('I am 65 years old and need financial support')">
+          <div class="icon">👴</div>
+          <div class="title">Senior Citizen</div>
+          <div class="desc">Pension and welfare schemes</div>
+        </div>
+        <div class="example-card" onclick="setQuery('I am unemployed youth looking for skill training')">
+          <div class="icon">💼</div>
+          <div class="title">Unemployed Youth</div>
+          <div class="desc">Skill development and job schemes</div>
+        </div>
+        <div class="example-card" onclick="setQuery('I am a poor family without a house')">
+          <div class="icon">🏠</div>
+          <div class="title">Homeless Family</div>
+          <div class="desc">Housing and shelter schemes</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentLang = 'english';
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.getElementById('btnEn').classList.toggle('active', lang === 'english');
+      document.getElementById('btnTa').classList.toggle('active', lang === 'tamil');
+
+      if (lang === 'tamil') {
+        document.getElementById('heroDesc').textContent = 'உங்கள் நிலைமையை விவரியுங்கள், தமிழ்நாடு அரசு திட்டங்களை உடனே கண்டறியுங்கள்.';
+        document.getElementById('searchLabel').textContent = '// உங்கள் நிலைமையை விவரிக்கவும்';
+        document.getElementById('queryInput').placeholder = 'உதாரணம்: நான் ஒரு விவசாயி, வெள்ளத்தில் பயிர் அழிந்தது, உதவி தேவை...';
+        document.getElementById('findBtn').textContent = '🔍 திட்டங்களை கண்டறி';
+        document.getElementById('loadingText').textContent = 'தமிழ்நாடு அரசு திட்டங்களை தேடுகிறோம்...';
+        document.getElementById('resultLabel').textContent = '✅ திட்டங்கள் கண்டறியப்பட்டன';
+        document.getElementById('examplesLabel').textContent = '// இவற்றை முயற்சிக்கவும்';
+      } else {
+        document.getElementById('heroDesc').textContent = 'Describe your situation and instantly find Tamil Nadu government schemes you are eligible for.';
+        document.getElementById('searchLabel').textContent = '// DESCRIBE YOUR SITUATION';
+        document.getElementById('queryInput').placeholder = 'Example: I am a farmer with 2 acres of land and need financial help...';
+        document.getElementById('findBtn').textContent = '🔍 Find Schemes';
+        document.getElementById('loadingText').textContent = 'Searching Tamil Nadu government schemes...';
+        document.getElementById('resultLabel').textContent = '✅ SCHEMES FOUND';
+        document.getElementById('examplesLabel').textContent = '// Try these examples';
+      }
+    }
+
+    function setQuery(text) {
+      document.getElementById('queryInput').value = text;
+      findSchemes();
+    }
+
+    document.getElementById('queryInput').addEventListener('keydown', function(e) {
+      if (e.ctrlKey && e.key === 'Enter') findSchemes();
+    });
+
+    async function findSchemes() {
+      const query = document.getElementById('queryInput').value.trim();
+      if (!query) { alert('Please describe your situation first!'); return; }
+
+      const btn = document.getElementById('findBtn');
+      const loading = document.getElementById('loading');
+      const result = document.getElementById('result');
+
+      btn.disabled = true;
+      loading.style.display = 'block';
+      result.style.display = 'none';
+
+      try {
+        const res = await fetch('http://127.0.0.1:8000/find', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question: query, language: currentLang })
+        });
+        const data = await res.json();
+        document.getElementById('resultBody').textContent = data.answer;
+        result.style.display = 'block';
+        result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } catch (err) {
+        alert('Error: Make sure the API is running on http://127.0.0.1:8000');
+      } finally {
+        btn.disabled = false;
+        loading.style.display = 'none';
+      }
+    }
+  </script>
+</body>
+</html>

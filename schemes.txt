@@ -1,0 +1,195 @@
+SCHEME: Kalaignar Magalir Urimai Thittam
+CATEGORY: Women
+ELIGIBILITY: Women above 21 years who are heads of household in Tamil Nadu
+BENEFIT: Rs. 1000 per month financial assistance
+HOW TO APPLY: Apply through the official Tamil Nadu government portal or nearest village administrative officer
+DEPARTMENT: Department of Social Welfare
+
+SCHEME: Moovalur Ramamirtham Ammaiyar Ninaivu Marriage Assistance Scheme
+CATEGORY: Women, Marriage
+ELIGIBILITY: Brides from families with annual income below Rs. 72,000. Bride must have studied up to 10th standard
+BENEFIT: Rs. 50,000 cash + 8 grams gold for 10th pass brides. Rs. 25,000 extra for graduates
+HOW TO APPLY: Apply through the District Social Welfare Office
+DEPARTMENT: Department of Social Welfare
+
+SCHEME: Cradle Baby Scheme
+CATEGORY: Women, Girl Child
+ELIGIBILITY: Families who cannot raise a girl child
+BENEFIT: The government takes care of the girl child including food, education and healthcare
+HOW TO APPLY: Contact nearest government hospital or social welfare office
+DEPARTMENT: Department of Social Welfare
+
+SCHEME: Dr. Muthulakshmi Reddy Maternity Benefit Scheme
+CATEGORY: Women, Maternity
+ELIGIBILITY: Pregnant women from low income families
+BENEFIT: Rs. 18,000 financial assistance in installments during pregnancy and after delivery
+HOW TO APPLY: Register at the nearest government hospital or primary health center
+DEPARTMENT: Department of Health
+
+SCHEME: Thalikku Thangam Scheme
+CATEGORY: Women, Marriage
+ELIGIBILITY: Women belonging to Scheduled Caste and Scheduled Tribe communities
+BENEFIT: Financial assistance for marriage expenses
+HOW TO APPLY: Apply through the Adi Dravidar Welfare Department
+DEPARTMENT: Adi Dravidar and Tribal Welfare Department
+
+SCHEME: CM Breakfast Scheme
+CATEGORY: Education, Children
+ELIGIBILITY: Students studying in government primary schools (Class 1 to 5)
+BENEFIT: Free nutritious breakfast every school day
+HOW TO APPLY: Automatically available for all government school students
+DEPARTMENT: Department of School Education
+
+SCHEME: Pudhumai Penn Scheme
+CATEGORY: Education, Women
+ELIGIBILITY: Girl students who studied Class 6 to 12 in government schools and joined government colleges
+BENEFIT: Rs. 1000 per month scholarship until graduation
+HOW TO APPLY: Apply through the college or the government scholarship portal
+DEPARTMENT: Department of Higher Education
+
+SCHEME: Chief Minister's Free Laptop Scheme
+CATEGORY: Education, Youth
+ELIGIBILITY: Students who passed Class 12 from government schools and joined government colleges
+BENEFIT: Free laptop computer
+HOW TO APPLY: Distributed automatically through colleges
+DEPARTMENT: Department of Higher Education
+
+SCHEME: Kalaignar Higher Education Assurance Scheme
+CATEGORY: Education
+ELIGIBILITY: Students from low income families who cleared NEET or JEE
+BENEFIT: Full scholarship for medical and engineering education
+HOW TO APPLY: Apply through the respective college admissions office
+DEPARTMENT: Department of Higher Education
+
+SCHEME: Free Bus Pass Scheme for Students
+CATEGORY: Education, Transport
+ELIGIBILITY: All students studying in government and aided schools and colleges in Tamil Nadu
+BENEFIT: Free bus travel in government buses for educational purposes
+HOW TO APPLY: Apply through the school or college with ID proof and bonafide certificate
+DEPARTMENT: Tamil Nadu State Transport Corporation
+
+SCHEME: PM Kisan Samman Nidhi
+CATEGORY: Farmers, Agriculture
+ELIGIBILITY: Small and marginal farmers with cultivable land
+BENEFIT: Rs. 6000 per year in three installments of Rs. 2000 directly to bank account
+HOW TO APPLY: Apply through the nearest Common Service Centre or agriculture office
+DEPARTMENT: Department of Agriculture
+
+SCHEME: Uzhavar Suraksha Thittam (Farmer Insurance)
+CATEGORY: Farmers, Agriculture
+ELIGIBILITY: Farmers in Tamil Nadu who are registered with the agriculture department
+BENEFIT: Crop insurance against natural disasters, drought, floods and pests
+HOW TO APPLY: Register at the nearest agriculture office before sowing season
+DEPARTMENT: Department of Agriculture
+
+SCHEME: Free Power Supply to Farmers
+CATEGORY: Farmers, Agriculture
+ELIGIBILITY: Farmers with registered pumpsets for agricultural use
+BENEFIT: Free electricity for agricultural pumpsets up to 10 HP
+HOW TO APPLY: Register pumpset with TANGEDCO
+DEPARTMENT: Tamil Nadu Generation and Distribution Corporation (TANGEDCO)
+
+SCHEME: Kalaignar Kanavu Illam (Housing Scheme)
+CATEGORY: Housing
+ELIGIBILITY: Homeless families and families living in kutcha houses with annual income below Rs. 2 lakh
+BENEFIT: Free house construction or financial assistance for house construction
+HOW TO APPLY: Apply through the Tamil Nadu Housing Board or district collector office
+DEPARTMENT: Tamil Nadu Housing Board
+
+SCHEME: Chief Minister Solar Powered Green House Scheme
+CATEGORY: Housing, Energy
+ELIGIBILITY: Beneficiaries of free house scheme
+BENEFIT: Solar panels provided along with free house
+HOW TO APPLY: Automatically provided with housing scheme
+DEPARTMENT: Tamil Nadu Energy Development Agency
+
+SCHEME: Old Age Pension Scheme
+CATEGORY: Senior Citizens
+ELIGIBILITY: People above 60 years with annual income below Rs. 75,000
+BENEFIT: Rs. 1000 per month pension
+HOW TO APPLY: Apply through the nearest village administrative officer or taluk office
+DEPARTMENT: Department of Social Welfare
+
+SCHEME: Disability Pension Scheme
+CATEGORY: Differently Abled
+ELIGIBILITY: People with more than 40 percent disability
+BENEFIT: Rs. 1500 per month financial assistance
+HOW TO APPLY: Apply through the District Differently Abled Welfare Officer
+DEPARTMENT: Department for the Welfare of Differently Abled Persons
+
+SCHEME: Chief Minister's Uzhavar Padhukappu Thittam
+CATEGORY: Farmers, Health
+ELIGIBILITY: Registered farmers in Tamil Nadu
+BENEFIT: Health insurance coverage up to Rs. 5 lakh per year for farmers and their families
+HOW TO APPLY: Register at the nearest agriculture office
+DEPARTMENT: Department of Agriculture
+
+SCHEME: Amma Two Wheeler Scheme
+CATEGORY: Women, Transport
+ELIGIBILITY: Working women and girl students above 18 years
+BENEFIT: Subsidy of Rs. 25,000 on purchase of two-wheeler plus free insurance
+HOW TO APPLY: Apply through the District Social Welfare Office
+DEPARTMENT: Department of Social Welfare
+
+SCHEME: TNSHED Skill Training Scheme
+CATEGORY: Youth, Employment
+ELIGIBILITY: Youth between 18 to 35 years who are unemployed
+BENEFIT: Free skill training in various trades and placement assistance
+HOW TO APPLY: Register at the nearest employment office or TNSHED center
+DEPARTMENT: Tamil Nadu State Handicrafts Development Corporation
+
+SCHEME: Naan Mudhalvan Scheme
+CATEGORY: Youth, Employment, Education
+ELIGIBILITY: Students and youth of Tamil Nadu seeking skill development
+BENEFIT: Free training in industry-relevant skills including IT, AI, coding, finance and healthcare
+HOW TO APPLY: Register on the Naan Mudhalvan portal at naanmudhalvan.tn.gov.in
+DEPARTMENT: Department of Skill Development
+
+SCHEME: Chief Minister's Comprehensive Health Insurance Scheme (Kalaignar Insurance)
+CATEGORY: Health
+ELIGIBILITY: Families with annual income below Rs. 1.2 lakh
+BENEFIT: Free medical treatment up to Rs. 5 lakh per year in government and empanelled private hospitals
+HOW TO APPLY: Apply through the nearest government hospital with ration card and income certificate
+DEPARTMENT: Department of Health
+
+SCHEME: Anaithu Grama Anna Marumalarchi Thittam
+CATEGORY: Rural Development
+ELIGIBILITY: Rural households in Tamil Nadu
+BENEFIT: Development of village infrastructure including roads, drainage, drinking water and streetlights
+HOW TO APPLY: Raise requests through village panchayat
+DEPARTMENT: Rural Development and Panchayat Raj Department
+
+SCHEME: TASMAC Welfare Scheme for Toddy Tappers
+CATEGORY: Occupational Welfare
+ELIGIBILITY: Registered toddy tappers in Tamil Nadu
+BENEFIT: Financial assistance, insurance and housing benefits
+HOW TO APPLY: Apply through the nearest TASMAC office
+DEPARTMENT: TASMAC
+
+SCHEME: Free Ration Scheme (PDS)
+CATEGORY: Food Security
+ELIGIBILITY: All ration card holders in Tamil Nadu
+BENEFIT: Free rice, sugar, dal, and other essential commodities every month
+HOW TO APPLY: Obtain ration card from the nearest civil supplies office
+DEPARTMENT: Department of Civil Supplies and Consumer Protection
+
+SCHEME: Innuyir Kaathu Thittam (Road Accident Relief)
+CATEGORY: Health, Accident
+ELIGIBILITY: Victims of road accidents in Tamil Nadu
+BENEFIT: Immediate free medical treatment up to Rs. 1 lakh within the golden hour
+HOW TO APPLY: Automatically available at empanelled hospitals — no prior registration needed
+DEPARTMENT: Department of Health
+
+SCHEME: SC/ST Free Coaching Scheme
+CATEGORY: Education, SC/ST
+ELIGIBILITY: Students from Scheduled Caste and Scheduled Tribe communities preparing for competitive exams
+BENEFIT: Free coaching for UPSC, TNPSC, Banking, and other competitive exams
+HOW TO APPLY: Apply through the Adi Dravidar Welfare Department
+DEPARTMENT: Adi Dravidar and Tribal Welfare Department
+
+SCHEME: Varumun Kappom Thittam (Preventive Health)
+CATEGORY: Health
+ELIGIBILITY: All residents of Tamil Nadu
+BENEFIT: Free health screening camps, medicines and awareness programs
+HOW TO APPLY: Visit nearest government hospital or primary health center
+DEPARTMENT: Department of Health
